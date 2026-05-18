@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>포트폴리오 - 김혁수</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #000;
+            background-color: #ffffff;
+        }
+
+        /* 네비게이션 바 */
+        nav {
+            background-color: #000000;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .logo {
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0;
+            position: relative;
+        }
+
+        .nav-item {
+            margin: 0;
+        }
+
+        .nav-link {
+            display: block;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            border: none;
+            background: none;
+            font-size: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .nav-link:hover {
+            color: #ffffff;
+        }
+
+        .nav-link.active {
+            color: #000000;
+        }
+
+        .nav-menu::before {
+            content: '';
+            position: absolute;
+            left: var(--nav-left, 0);
+            top: 0;
+            height: 100%;
+            width: var(--nav-width, 0);
+            background-color: #ffffff;
+            border-radius: 0;
+            transition: left 0.4s ease, width 0.4s ease;
+            z-index: 0;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: #ffffff;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        /* 메인 콘텐츠 */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: calc(100vh - 120px);
+            padding: 40px 20px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 홈 페이지 */
+        .home-content {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .home-content h1 {
+            font-size: 48px;
+            color: #000000;
+            margin-bottom: 20px;
+        }
+
+        .home-content p {
+            font-size: 20px;
+            color: #000000;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #000000;
+            color: #ffffff;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .cta-button:hover {
+            background-color: #222222;
+        }
+
+        /* 자기소개 페이지 */
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .about-image {
+            text-align: center;
+        }
+
+        .profile-image {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #000000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .about-text h2 {
+            color: #000000;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: #000000;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .skills {
+            margin-top: 30px;
+        }
+
+        .skills h3 {
+            color: #000000;
+            margin-bottom: 15px;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .skill-name {
+            width: 120px;
+            font-weight: bold;
+            color: #000000;
+        }
+
+        .skill-bar {
+            flex: 1;
+            height: 20px;
+            background-color: #ffffff;
+            border: 2px solid #000000;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-left: 10px;
+        }
+
+        .skill-level {
+            height: 100%;
+            background-color: #000000;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #ffffff;
+            font-weight: bold;
+        }
+
+        /* 포트폴리오 페이지 */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .portfolio-item {
+            border: 2px solid #000000;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: #ffffff;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        }
+
+        .portfolio-image {
+            width: 100%;
+            height: 200px;
+            background: #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 14px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .portfolio-content {
+            padding: 20px;
+        }
+
+        .portfolio-content h3 {
+            color: #000000;
+            margin-bottom: 10px;
+        }
+
+        .portfolio-content p {
+            color: #000000;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .portfolio-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            background-color: #000000;
+            color: #ffffff;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .portfolio-link {
+            color: #000000;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .portfolio-link:hover {
+            text-decoration: underline;
+        }
+
+        /* 게임 페이지 */
+        .game-note {
+            text-align: center;
+            color: #333333;
+            margin-bottom: 16px;
+            font-size: 14px;
+            font-style: italic;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .game-item {
+            border: 2px solid #000000;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #ffffff;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .game-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .game-image {
+            width: 100%;
+            height: 180px;
+            background: #000000;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .game-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .game-content {
+            padding: 20px;
+        }
+
+        .game-content h3 {
+            color: #000000;
+            margin-bottom: 10px;
+        }
+
+        .game-content p {
+            color: #000000;
+            font-size: 14px;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .game-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .game-tag {
+            background-color: #000000;
+            color: #ffffff;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* 연락처 페이지 */
+        .contact-container {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .contact-container h2 {
+            color: #000000;
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #000000;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #000000;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 14px;
+            color: #000000;
+            background: #ffffff;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #000000;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.15);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #000000;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #222222;
+        }
+
+        .contact-info {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid #000000;
+            text-align: center;
+        }
+
+        .contact-info p {
+            color: #000000;
+            margin-bottom: 10px;
+        }
+
+        /* 푸터 */
+        footer {
+            background-color: #000000;
+            color: #ffffff;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-nav {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .footer-nav-link {
+            color: #ffffff;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .footer-nav-link:hover {
+            color: #cccccc;
+        }
+
+        .footer-text {
+            color: #ffffff;
+            font-size: 14px;
+        }
+
+        /* 반응형 웹 디자인 */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background-color: #2c3e50;
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(8px, 8px);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -7px);
+            }
+
+            .nav-link {
+                padding: 12px 20px;
+            }
+
+            main {
+                padding: 20px 15px;
+                min-height: calc(100vh - 100px);
+            }
+
+            .home-content h1 {
+                font-size: 32px;
+            }
+
+            .home-content p {
+                font-size: 16px;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 20px;
+            }
+
+            .profile-image {
+                width: 200px;
+                height: 200px;
+            }
+
+            .about-text h2 {
+                font-size: 24px;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            .contact-container {
+                padding: 20px;
+            }
+
+            .footer-nav {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .home-content h1 {
+                font-size: 24px;
+            }
+
+            .home-content p {
+                font-size: 14px;
+            }
+
+            .cta-button {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+
+            .about-text h2 {
+                font-size: 20px;
+            }
+
+            .skill-name {
+                width: 80px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 네비게이션 바 -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showHome(); return false;">Hyuksoo's Info</a>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <button class="nav-link active" onclick="showHome()">홈</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" onclick="showAbout()">자기소개</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" onclick="showPortfolio()">포트폴리오</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" onclick="showGame()">게임</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" onclick="showContact()">연락처</button>
+                </li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 메인 콘텐츠 -->
+    <main>
+        <!-- 홈 페이지 -->
+        <section id="home" class="section active">
+            <div class="home-content">
+                <h1>환영합니다!</h1>
+                <p>안녕하세요. 김혁수입니다.</p>
+                <p>페이지를 확인하면 저에 대해 더 잘 알 수 있습니다.</p>
+                <button class="cta-button" onclick="showAbout()">자기소개 보기</button>
+            </div>
+        </section>
+
+        <!-- 자기소개 페이지 -->
+        <section id="about" class="section">
+            <div class="about-container">
+                <div class="about-image">
+                    <img src="kimhyuksoo.jpg" alt="프로필 사진" class="profile-image">
+                </div>
+                <div class="about-text">
+                    <h2>김혁수</h2>
+                    <p>안녕하세요! 저는 웹 개발에 열정을 가진 대학생입니다.</p>
+                    <p>HTML, CSS, JavaScript를 활용하여 반응형 웹사이트를 개발하고 제가 원하는 페이지를 만드는 것을 좋아합니다.</p>
+                    <p>저의 생년월일은 2004년 12월 1일입니다. MBTI는 ISFP이고 웹개발도 좋아하지만 게임하는것도 좋아합니다.</p>
+
+                    <div class="skills">
+                        <h3>기술 스택</h3>
+                        <div class="skill-item">
+                            <span class="skill-name">HTML5</span>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 60%;">60%</div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">CSS3</span>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 70%;">70%</div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">JavaScript</span>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 75%;">75%</div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">반응형 웹</span>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 65%;">65%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 포트폴리오 페이지 -->
+        <section id="portfolio" class="section">
+            <h2 style="text-align: center; color: #000000; margin-bottom: 40px; font-size: 32px;">포트폴리오</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        프로젝트 1
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>반응형 쇼핑몰 웹사이트</h3>
+                        <p>HTML, CSS, JavaScript를 사용한 반응형 전자상거래 웹사이트</p>
+                        <div class="portfolio-tags">
+                            <span class="tag">HTML5</span>
+                            <span class="tag">CSS3</span>
+                            <span class="tag">JavaScript</span>
+                        </div>
+                        <a href="#" class="portfolio-link" onclick="alert('진행예정입니다'); return false;">자세히 보기 →</a>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        프로젝트 2
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>포트폴리오 웹사이트</h3>
+                        <p>개인 포트폴리오를 소개하는 단일 페이지 웹사이트</p>
+                        <div class="portfolio-tags">
+                            <span class="tag">Responsive Design</span>
+                            <span class="tag">SPA</span>
+                            <span class="tag">JavaScript</span>
+                        </div>
+                        <a href="#" class="portfolio-link" onclick="alert('진행예정입니다'); return false;">자세히 보기 →</a>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        프로젝트 3
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Todo 애플리케이션</h3>
+                        <p>JavaScript 기반의 할일 관리 애플리케이션</p>
+                        <div class="portfolio-tags">
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">DOM</span>
+                            <span class="tag">LocalStorage</span>
+                        </div>
+                        <a href="#" class="portfolio-link" onclick="alert('진행예정입니다'); return false;">자세히 보기 →</a>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-image">
+                        프로젝트 4
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>날씨 정보 앱</h3>
+                        <p>API를 활용한 실시간 날씨 정보 조회 애플리케이션</p>
+                        <div class="portfolio-tags">
+                            <span class="tag">API</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">Fetch</span>
+                        </div>
+                        <a href="#" class="portfolio-link" onclick="alert('진행예정입니다'); return false;">자세히 보기 →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 게임 페이지 -->
+        <section id="game" class="section">
+            <h2 style="text-align: center; color: #000000; margin-bottom: 8px; font-size: 32px;">게임</h2>
+            <p class="game-note">게임 메뉴에 있는 그림을 누르면 각 게임 정보를 알 수 있는 외부 사이트로 연결됩니다.</p>
+            <div class="game-grid">
+                <div class="game-item">
+                    <div class="game-image"><a href="https://namu.wiki/w/%EB%A6%AC%EA%B7%B8%20%EC%98%A4%EB%B8%8C%20%EB%A0%88%EC%A0%84%EB%93%9C" target="_blank" rel="noopener noreferrer"><img src="LOL.png" alt="League of Legends"></a></div>
+                    <div class="game-content">
+                        <h3><a href="https://namu.wiki/w/%EB%A6%AC%EA%B7%B8%20%EC%98%A4%EB%B8%8C%20%EB%A0%88%EC%A0%84%EB%93%9C" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">League of Legends</a></h3>
+                        <p>빠른 전략 전투와 팀 플레이가 특징인 MOBA 게임입니다. 챔피언과 역할에 따라 전투 스타일이 달라집니다.</p>
+                        <div class="game-tags">
+                            <span class="game-tag">팀전</span>
+                            <span class="game-tag">MOBA</span>
+                            <span class="game-tag">전략</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="game-item">
+                    <div class="game-image"><a href="https://namu.wiki/w/%EB%B0%9C%EB%A1%9C%EB%9E%80%ED%8A%B8" target="_blank" rel="noopener noreferrer"><img src="VAL.png" alt="Valorant"></a></div>
+                    <div class="game-content">
+                        <h3><a href="https://namu.wiki/w/%EB%B0%9C%EB%A1%9C%EB%9E%80%ED%8A%B8" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Valorant</a></h3>
+                        <p>전술 기반의 5대5 FPS 게임으로, 각 요원이 가진 고유 능력을 활용해 승리를 쟁취합니다.</p>
+                        <div class="game-tags">
+                            <span class="game-tag">FPS</span>
+                            <span class="game-tag">전술</span>
+                            <span class="game-tag">팀워크</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="game-item">
+                    <div class="game-image"><a href="https://namu.wiki/w/PUBG:%20BATTLEGROUNDS" target="_blank" rel="noopener noreferrer"><img src="BU.png" alt="PUBG"></a></div>
+                    <div class="game-content">
+                        <h3><a href="https://namu.wiki/w/PUBG:%20BATTLEGROUNDS" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">PUBG</a></h3>
+                        <p>배틀로얄 장르의 대표작으로, 생존을 위해 무기와 장비를 수집해 마지막까지 살아남아야 합니다.</p>
+                        <div class="game-tags">
+                            <span class="game-tag">배틀로얄</span>
+                            <span class="game-tag">생존</span>
+                            <span class="game-tag">전술</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="game-item">
+                    <div class="game-image"><a href="https://namu.wiki/w/%EC%9D%B4%ED%84%B0%EB%84%90%20%EB%A6%AC%ED%84%B4" target="_blank" rel="noopener noreferrer"><img src="ET.png" alt="Eternal Return"></a></div>
+                    <div class="game-content">
+                        <h3><a href="https://namu.wiki/w/%EC%9D%B4%ED%84%B0%EB%84%90%20%EB%A6%AC%ED%84%B4" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">Eternal Return</a></h3>
+                        <p>캐릭터 능력을 조합해 전투하는 배틀로얄 장르와 MOBA가 결합된 독특한 게임입니다.</p>
+                        <div class="game-tags">
+                            <span class="game-tag">하이브리드</span>
+                            <span class="game-tag">배틀로얄</span>
+                            <span class="game-tag">전략</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 연락처 페이지 -->
+        <section id="contact" class="section">
+            <div class="contact-container">
+                <h2>연락처</h2>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">이름</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">이메일</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">제목</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">메시지</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">메시지 전송</button>
+                </form>
+                <div class="contact-info">
+                    <p><strong>이메일:</strong> 1kimhyuksoo1@gmail.com</p>
+                    <p><strong>전화:</strong> 010-4418-4311</p>
+                    <p><strong>주소:</strong> 춘천시, 대한민국</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 푸터 -->
+    <footer>
+        <div class="footer-content">
+            <ul class="footer-nav">
+                <li><a href="#" onclick="showHome(); return false;" class="footer-nav-link">홈</a></li>
+                <li><a href="#" onclick="showAbout(); return false;" class="footer-nav-link">자기소개</a></li>
+                <li><a href="#" onclick="showPortfolio(); return false;" class="footer-nav-link">포트폴리오</a></li>
+                <li><a href="#" onclick="showContact(); return false;" class="footer-nav-link">연락처</a></li>
+            </ul>
+            <p class="footer-text">&copy; 2026 김혁수 포트폴리오. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 섹션 표시 함수
+        function showSection(sectionId) {
+            // 모든 섹션 숨기기
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // 선택된 섹션 표시
+            const selectedSection = document.getElementById(sectionId);
+            if (selectedSection) {
+                selectedSection.classList.add('active');
+            }
+
+            // 네비게이션 메뉴 닫기
+            const navMenu = document.getElementById('navMenu');
+            const hamburger = document.getElementById('hamburger');
+            navMenu.classList.remove('active');
+            hamburger.classList.remove('active');
+
+            // 활성화된 네비게이션 링크 업데이트
+            updateActiveNavLink(sectionId);
+
+            // 페이지 상단으로 스크롤
+            window.scrollTo(0, 0);
+        }
+
+        // 개별 페이지 표시 함수
+        function showHome() {
+            showSection('home');
+        }
+
+        function showAbout() {
+            showSection('about');
+        }
+
+        function showPortfolio() {
+            showSection('portfolio');
+        }
+
+        function showGame() {
+            showSection('game');
+        }
+
+        function showContact() {
+            showSection('contact');
+        }
+
+        // 활성화된 네비게이션 링크 업데이트
+        function updateActiveNavLink(sectionId) {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const navMenu = document.getElementById('navMenu');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+
+            const activeLink = document.querySelector(`.nav-link[onclick="show${sectionId.charAt(0).toUpperCase() + sectionId.slice(1)}()"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+                
+                // 활성 링크의 위치와 너비 계산
+                const offsetLeft = activeLink.offsetLeft;
+                const width = activeLink.offsetWidth;
+                
+                // CSS 변수로 ::before 요소 위치 업데이트
+                navMenu.style.setProperty('--nav-left', offsetLeft + 'px');
+                navMenu.style.setProperty('--nav-width', width + 'px');
+                navMenu.classList.add('has-active');
+            }
+        }
+
+        // 해버거 메뉴 토글
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('navMenu');
+
+            // 초기 활성 링크 설정 (홈)
+            const activeLink = document.querySelector('.nav-link.active');
+            if (activeLink) {
+                const offsetLeft = activeLink.offsetLeft;
+                const width = activeLink.offsetWidth;
+                navMenu.style.setProperty('--nav-left', offsetLeft + 'px');
+                navMenu.style.setProperty('--nav-width', width + 'px');
+                navMenu.classList.add('has-active');
+            }
+
+            hamburger.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+                hamburger.classList.toggle('active');
+            });
+
+            // 네비게이션 링크 클릭 시 메뉴 닫기
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    navMenu.classList.remove('active');
+                    hamburger.classList.remove('active');
+                });
+            });
+
+            // 연락처 폼 제출 처리
+            const contactForm = document.getElementById('contactForm');
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('메시지가 전송되었습니다!\n감사합니다.');
+                contactForm.reset();
+            });
+        });
+
+        // 스킬 바 애니메이션
+        function animateSkillBars() {
+            const skillBars = document.querySelectorAll('.skill-level');
+            skillBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 100);
+            });
+        }
+
+        // About 섹션이 표시될 때 스킬 바 애니메이션 실행
+        const observer = new MutationObserver(function() {
+            const aboutSection = document.getElementById('about');
+            if (aboutSection.classList.contains('active')) {
+                animateSkillBars();
+            }
+        });
+
+        observer.observe(document.body, { childList: true, subtree: true });
+    </script>
+</body>
+</html>
